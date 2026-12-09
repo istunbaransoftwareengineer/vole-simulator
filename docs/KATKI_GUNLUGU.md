@@ -4,8 +4,8 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 
 |Tarih|Üye|Yapılan iş|Süre (saat)|Commit|
 |-|-|-|-|-|
-|09.12.2026|Baran Kemal Kılıç|Depo kurulumu, proje iskeleti|1|\[7b0b0b0](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/7b0b0b0)|
-|09.12.2026|Baran Kemal Kılıç|Memory sınıfı: read/write, 8 bit sınırı|1|\[a2596d2](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/a2596d2)|
+|09.12.2026|Baran Kemal Kılıç|Depo kurulumu, proje iskeleti|1|[7b0b0b0](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/7b0b0b0)|
+|09.12.2026|Baran Kemal Kılıç|Memory sınıfı: read/write, 8 bit sınırı|1|[a2596d2](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/a2596d2)|
 
 
 
