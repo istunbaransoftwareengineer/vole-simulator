@@ -1,0 +1,48 @@
+# Vole Makinesi Simülatörü
+
+BIL101 Bilgisayar Mühendisliğine Giriş — Dönem Projesi (2026-2027 Güz)
+Teslim: **16 Aralık 2026, 23:59**
+
+## Ekip
+
+| Rol | Üye | Dosyalar |
+|---|---|---|
+| A · Bellek ve yükleyici | _(ad soyad)_ | `memory.py`, `vole.py` |
+| B · CPU çekirdeği | _(ad soyad)_ | `cpu.py` |
+| C · Kayan nokta ve test | _(ad soyad)_ | `float8.py`, `tests/` |
+
+> Roller proje başında seçilir ve sonradan değiştirilemez.
+
+## Kullanım
+
+```
+python vole.py program.txt [--trace] [--start XY]
+```
+
+Çıktı sırası: `OUTPUT` → `TRACE` (yalnızca `--trace` ile) → `FINAL STATE`
+
+## Testleri çalıştırma
+
+```
+python tests/run_tests.py
+```
+
+## Klasör yapısı
+
+```
+vole.py        komut satırı ve çıktı            (Rol A)
+memory.py      bellek, yükleyici, dosya okuma   (Rol A)
+cpu.py         yazmaçlar, komut döngüsü          (Rol B)
+float8.py      8 bitlik kayan nokta              (Rol C)
+tests/         test programları + çalıştırıcı    (Rol C, herkes 2 test)
+examples/      hocanın verdiği 3 örnek program
+docs/          katkı günlüğü, rapor, çıktı biçimi
+```
+
+## Ekip kuralları
+
+- Herkes **yalnızca kendi adıyla** commit atar (`git config user.name` / `user.email` kendi bilgileriniz).
+- Her gün küçük commit'ler — sonda tek büyük yükleme bireysel puanı düşürür.
+- Her çalışma oturumundan sonra `docs/KATKI_GUNLUGU.md` güncellenir.
+- Testlerin beklenen çıktıları **elle** hesaplanır (YZ ve simülatör kullanmak yasak).
+- YZ kullanımı her üyenin DIR formuna yazılır.
