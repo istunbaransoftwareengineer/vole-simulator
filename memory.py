@@ -17,9 +17,20 @@ Bu modülün yapması gerekenler (proje dokümanından):
 class Memory:
     def __init__(self):
         self.cells = [0] * 256
+        self.snapshot = list(self.cells)
 
     def read(self, address):
         return self.cells[address & 0xFF]
 
     def write(self, address, value):
         self.cells[address & 0xFF] = value & 0xFF
+
+    def take_snapshot(self):
+        self.snapshot = list(self.cells)
+
+    def changed_cells(self):
+        changed = []
+        for address in range(256):
+            if self.cells[address] != self.snapshot[address]:
+                changed.append(address)
+        return changed
