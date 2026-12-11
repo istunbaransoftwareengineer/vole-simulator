@@ -34,3 +34,10 @@ class Memory:
             if self.cells[address] != self.snapshot[address]:
                 changed.append(address)
         return changed
+
+def parse_line(line):
+    line = line.split(";")[0]
+    line = line.strip()
+    if line == "":
+        return None
+    return line
