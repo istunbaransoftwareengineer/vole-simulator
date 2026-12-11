@@ -106,7 +106,7 @@ class CPU:
 
         commands = {
 
-            4: f"MOVE R{r:X} <- R{s:X}",
+            4: f"MOVE R{s:X} <- R{r:X}",
 
             5: f"ADD R{r:X} <- R{s:X} + R{t:X}",
 
@@ -136,7 +136,7 @@ class CPU:
         if opcode == 4:
 
             # MOVE
-            self.registers[r] = self.registers[s]
+            if opcode==4: self.registers[s]=self.registers[r]
 
         elif opcode == 5:
 
@@ -186,7 +186,7 @@ class CPU:
 
             # ROTATE RIGHT
             value = self.registers[r]
-            count = s % 8
+            count = t % 8
 
             if count != 0:
 
