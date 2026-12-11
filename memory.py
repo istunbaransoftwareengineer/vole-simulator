@@ -35,6 +35,14 @@ class Memory:
                 changed.append(address)
         return changed
 
+HEX_DIGITS = "0123456789ABCDEFabcdef"
+
+def is_hex(text):
+    for ch in text:
+        if ch not in HEX_DIGITS:
+            return False
+    return text != ""
+
 def parse_line(line):
     line = line.split(";")[0]
     line = line.strip()
