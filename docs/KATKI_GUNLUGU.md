@@ -9,7 +9,7 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |10.12.2026|Baran Kemal Kılıç|Memory: değişen hücre takibi|1|[268ba64](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/268ba64)|
 |11.12.2026|Şükran Sueda Öztop|Rol C üye kaydı ve depo kurulumu|0.5|[e956089](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/e956089)|
 |11.12.2026|Şükran Sueda Öztop|float8: decode, encode, float dönüşümü ve arayüz|1|[a0fa4e5](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/a0fa4e5)|
-|11.12.2026|Şükran Sueda Öztop||add_float8: hizala, topla, normalleştir, kes, taşma kontrolü ve testler|1|[4ed3e90](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/4ed3e90)|
+|11.12.2026|Şükran Sueda Öztop|add_float8: hizala, topla, normalleştir, kes, taşma kontrolü ve testler|1|[4ed3e90](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/4ed3e90)|
 
 
 
