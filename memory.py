@@ -40,4 +40,9 @@ def parse_line(line):
     line = line.strip()
     if line == "":
         return None
-    return line
+    parts = line.split(":")
+    if len(parts) != 2:
+        raise ValueError("expected ADDRESS: VALUE")
+    address_text = parts[0].strip()
+    value_text = parts[1].strip()
+    return address_text, value_text
