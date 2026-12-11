@@ -53,4 +53,14 @@ def parse_line(line):
         raise ValueError("expected ADDRESS: VALUE")
     address_text = parts[0].strip()
     value_text = parts[1].strip()
-    return address_text, value_text
+    if len(address_text) != 2 or not is_hex(address_text):
+        raise ValueError("invalid address")
+    if len(value_text) not in (2, 4) or not is_hex(value_text):
+        raise ValueError("invalid value")
+    address = int(address_text, 16)
+    values = []
+    for i in range(0, len(value_text), 2):
+        values.append(int(value_text[i:i+2], 16))
+    if address + len(values) > 256:
+        raise ValueError("value does not fit in memory")
+    return address, values
