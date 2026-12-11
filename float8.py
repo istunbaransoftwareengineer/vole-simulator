@@ -1,6 +1,6 @@
 """
 float8.py — 8 bitlik kayan nokta
-Sorumlu: Rol C — (ad soyad)
+Sorumlu: Rol C — Şükran Sueda Öztop
 
 Biçim (Brookshear, Bölüm 1.7):   s eee mmmm
   s    : işaret biti

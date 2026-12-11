@@ -9,7 +9,7 @@ Teslim: **16 Aralık 2026, 23:59**
 |---|---|---|
 | A · Bellek ve yükleyici | _(ad soyad)_ | `memory.py`, `vole.py` |
 | B · CPU çekirdeği | _(ad soyad)_ | `cpu.py` |
-| C · Kayan nokta ve test | _(ad soyad)_ | `float8.py`, `tests/` |
+| C · Kayan nokta ve test | Şükran Sueda Öztop | `float8.py`, `tests/` |
 
 > Roller proje başında seçilir ve sonradan değiştirilemez.
 

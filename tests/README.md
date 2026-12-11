@@ -1,6 +1,6 @@
 # Testler
 
-Sorumlu (çalıştırıcı): Rol C — (ad soyad)
+Sorumlu (çalıştırıcı): Rol C — Şükran Sueda Öztop
 
 Her üye **2 test** yazar (en az 6 test). Her test için iki dosya:
 
