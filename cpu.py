@@ -116,9 +116,8 @@ class CPU:
 
         if opcode == 4:
 
-        # MOVE: R register'indeki degeri S register'ine kopyala
-         self.registers[t] = self.registers[s]
-
+            # MOVE: S register'indeki değeri T register'ine kopyala
+            self.registers[t] = self.registers[s]
         elif opcode == 5:
 
             # ADD - 8 bitlik toplama
@@ -222,6 +221,8 @@ class CPU:
 
         # Eski yazmaçları sakla
         old_registers = self.registers.copy()
+        old_memory = self.memory.cells.copy()
+        old_output = self.output.copy()
 
         old_pc = self.pc
 
@@ -241,6 +242,16 @@ class CPU:
             opcode, r, s, t
         )
 
+        # Değişen bellek hücrelerini bul
+        changed_memory = {}
+
+        for address in range(256):
+            if old_memory[address] != self.memory.cells[address]:
+                changed_memory[f"[{address:02X}]"] = self.memory.cells[address]
+
+        # Yeni output değerlerini bul
+        changed_output = self.output[len(old_output):]
+
         # Adım sayısını artır
         self.step_count += 1
 
@@ -248,34 +259,37 @@ class CPU:
         changed_registers = {}
 
         for i in range(16):
-
             if old_registers[i] != self.registers[i]:
+                changed_registers[f"R{i:X}"] = self.registers[i]
 
-                changed_registers[f"R{i:X}"] = (
-                    self.registers[i]
-                )
+        # EFFECT bilgisini oluştur
+        effect_parts = []
+
+        for register, value in changed_registers.items():
+            effect_parts.append(f"{register}={value:02X}")
+
+        for address, value in changed_memory.items():
+            effect_parts.append(f"{address}={value:02X}")
+
+        for value in changed_output:
+            effect_parts.append(f"output: {value}")
+
+        effect = " ".join(effect_parts)
 
         # TRACE kaydı
         self.trace.append({
-
             "step": self.step_count,
-
             "pc": self.current_pc,
-
             "ir": self.ir,
-
             "instruction": instruction,
-
             "changed_registers": changed_registers,
-
+            "changed_memory": changed_memory,
+            "changed_output": changed_output,
+            "effect": effect,
             "overflow": self.overflow,
-
             "old_pc": old_pc,
-
             "next_pc": self.pc
-
         })
-
     # --------------------------------
     # RUN: Programı çalıştırma
     # --------------------------------
