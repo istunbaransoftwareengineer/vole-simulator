@@ -1,0 +1,6 @@
+; Kayan nokta toplama ve kesme testi
+00: 206A   ; R0 <- 2,5 (senin elle hesapladığın bit deseni)
+02: 2128   ; R1 <- 0,125 (senin elle hesapladığın bit deseni)
+04: 6201   ; R2 <- R0 + R1 (kayan nokta toplaması)
+06: F203   ; R2'yi kayan noktalı değer olarak yazdır
+08: C000   ; HALT

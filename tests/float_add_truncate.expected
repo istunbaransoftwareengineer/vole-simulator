@@ -1,0 +1,8 @@
+OUTPUT:
+92
+
+FINAL STATE:
+HALT at PC=08 after 5 steps
+R0=6A R1=28 R2=92 R3=00 R4=00 R5=00 R6=00 R7=00
+R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+Changed memory: none
