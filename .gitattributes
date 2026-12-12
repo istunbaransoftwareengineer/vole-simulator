@@ -1,0 +1,2 @@
+tests/*.expected text eol=lf
+tests/*.txt text eol=lf
