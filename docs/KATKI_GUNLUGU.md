@@ -10,9 +10,8 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |11.12.2026|Şükran Sueda Öztop|Rol C üye kaydı ve depo kurulumu|0.5|[e956089](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/e956089)|
 |11.12.2026|Şükran Sueda Öztop|float8: decode, encode, float dönüşümü ve arayüz|1|[a0fa4e5](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/a0fa4e5)|
 |11.12.2026|Şükran Sueda Öztop|add_float8: hizala, topla, normalleştir, kes, taşma kontrolü ve testler|1|[4ed3e90](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/4ed3e90)|
-|11.12.2026|Oğuz Andıç|CPU modülünün geliştirilmesi, MOVE ve ROTATE komutlarının düzeltilmesi, MOVE, ROTATE ve JUMP testleri|4|[d537812](https://github.com/istanbulbaransoftwareengineer/vole-simulator/commit/d537812), [7de7216](https://github.com/istanbulbaransoftwareengineer/vole-simulator/commit/7de7216)|
+|11.12.2026|Oğuz Andıç|CPU modülünün geliştirilmesi, MOVE ve ROTATE komutlarının düzeltilmesi, MOVE, ROTATE ve JUMP testleri|4|[d537812](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/d537812), [7de7216](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/7de7216)|
 |11.12.2026|Baran Kemal Kılıç|Yükleyici: parse_line, is_hex, satır doğrulama|2|[b531718](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/b531718)|
 |12.12.2026|Oğuz Andıç|CPU modülünün geliştirilmesi, komutların test edilmesi, FETCH-DECODE-EXECUTE akışı ve TRACE/EFFECT kontrolü|3|[c1e1a63](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/c1e1a63)|
-
-
 |12.12.2026|Şükran Sueda Öztop|float_add_truncate testinin hazırlanması ve pushlanması|2|[7f06671](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/7f06671)|
+|12.12.2026|Baran Kemal Kılıç|Yükleyici: hata mesajları, load_program, çökme düzeltmesi|1|[485970d](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/485970d)|
