@@ -15,3 +15,4 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |12.12.2026|Oğuz Andıç|CPU modülünün geliştirilmesi, komutların test edilmesi, FETCH-DECODE-EXECUTE akışı ve TRACE/EFFECT kontrolü|3|[c1e1a63](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/c1e1a63)|
 |12.12.2026|Şükran Sueda Öztop|float_add_truncate testinin hazırlanması ve pushlanması|2|[7f06671](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/7f06671)|
 |12.12.2026|Baran Kemal Kılıç|Yükleyici: hata mesajları, load_program, çökme düzeltmesi|1|[485970d](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/485970d)|
+|12.12.2026|Oğuz Andıç|Takım modüllerinin incelenmesi (memory.py, float8.py, vole.py), CPU entegrasyonunun değerlendirilmesi ve test planının hazırlanması|1||
