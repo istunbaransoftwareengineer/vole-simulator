@@ -18,9 +18,13 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |12.12.2026|Oğuz Andıç|Takım modüllerinin incelenmesi (memory.py, float8.py, vole.py), CPU entegrasyonunun değerlendirilmesi ve test planının hazırlanması|1||
 |12.12.2026|Oğuz Andıç|Rol A ve C komutları için disassembler desteğinin eklenmesi ve sözdizimi kontrolü|0,5 saat|[f348a81](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/f348a81)|
 |12.12.2026|Şükran Sueda Öztop|float_overflow test programının hazırlanması|1|[69094cc](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/69094cc)|
+<<<<<<< HEAD
 |13.12.2026|Oğuz Andıç|CPU step() fonksiyonunda durdurma ve 1000 adım sınırı kontrollerinin düzenlenmesi, sözdizimi kontrolü ve GitHub güncellemesi|2|[e0f928d](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/e0f928d)|
 |13.12.2026|Baran Kemal Kılıç|execute_memory_op: 1, 2, 3, D, E, F komutları|2|[dc8dfed](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/dc8dfed)|
 |13.12.2026|Baran Kemal Kılıç|vole.py: komut satırı argümanları ve LOAD ERRORS çıktısı|2|[1bd0671](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/1bd0671)|
 |14.12.2026|Oğuz Andıç|CPU modülünde memory.py ve float8.py bağlantılarının yapılması, Opcode 6 FADD entegrasyonu ve sözdizimi kontrolü|1|[70dd086](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/70dd086)|
 |14.12.2026|Oğuz Andıç|D ve E komutlarının disassembler çıktılarının düzeltilmesi; F komutuna hex, signed, char ve float mod açıklamalarının eklenmesi|0.5 saat|[4b5e397](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/4b5e397)|
 |14.12.2026|Baran Kemal Kılıç|vole.py: OUTPUT, TRACE, FINAL STATE (3 örnek videoyla aynı)|1.5|[f6cdc7a](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/f6cdc7a)|
+=======
+|13.12.2026|Şükran Sueda Öztop|float_add_truncate.expected biçim düzeltmesi ve testlerde LF satır sonu sabitlemesi|3|[adc8bee](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/adc8bee)|
+>>>>>>> 97f0f6e (Log float expected format fix)
