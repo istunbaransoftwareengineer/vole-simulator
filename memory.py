@@ -50,13 +50,15 @@ def parse_line(line):
         return None
     parts = line.split(":")
     if len(parts) != 2:
-        raise ValueError("expected ADDRESS: VALUE")
+        raise ValueError(f"missing ':' in '{line}'")
     address_text = parts[0].strip()
     value_text = parts[1].strip()
-    if len(address_text) != 2 or not is_hex(address_text):
-        raise ValueError("invalid address")
-    if len(value_text) not in (2, 4) or not is_hex(value_text):
-        raise ValueError("invalid value")
+    if not is_hex(address_text) or not is_hex(value_text):
+        raise ValueError(f"invalid hex value '{line}'")
+    if len(address_text) != 2:
+        raise ValueError(f"address must be 2 hex digits in '{line}'")
+    if len(value_text) not in (2, 4):
+        raise ValueError(f"value must be 2 or 4 hex digits in '{line}'")
     address = int(address_text, 16)
     values = []
     for i in range(0, len(value_text), 2):
