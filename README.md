@@ -7,7 +7,7 @@ Teslim: **16 Aralık 2026, 23:59**
 
 | Rol | Üye | Dosyalar |
 |---|---|---|
-| A · Bellek ve yükleyici | _(ad soyad)_ | `memory.py`, `vole.py` |
+| A · Bellek ve yükleyici | Baran Kemal Kılıç | `memory.py`, `vole.py` |
 | B · CPU çekirdeği | _(ad soyad)_ | `cpu.py` |
 | C · Kayan nokta ve test | Şükran Sueda Öztop | `float8.py`, `tests/` |
 
