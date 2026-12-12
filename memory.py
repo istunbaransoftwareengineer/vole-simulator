@@ -64,5 +64,30 @@ def parse_line(line):
     for i in range(0, len(value_text), 2):
         values.append(int(value_text[i:i+2], 16))
     if address + len(values) > 256:
-        raise ValueError("value does not fit in memory")
+        raise ValueError(f"value does not fit in memory in '{line}'")
     return address, values
+
+def load_program(path):
+    memory = Memory()
+    errors = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.readlines()
+    except OSError:
+        errors.append(f"cannot open file '{path}'")
+        return memory, errors
+
+    for number, line in enumerate(lines, start=1):
+        try:
+            result = parse_line(line)
+        except ValueError as e:
+            errors.append(f"Line {number}: {e}")
+            continue
+        if result is None:
+            continue
+        address, values = result
+        for i in range(len(values)):
+            memory.write(address + i, values[i])
+
+    memory.take_snapshot()
+    return memory, errors
