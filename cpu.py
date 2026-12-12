@@ -106,7 +106,7 @@ class CPU:
 
         commands = {
 
-            4: f"MOVE R{s:X} <- R{r:X}",
+            4: f"MOVE R{t:X} <- R{s:X}",
 
             5: f"ADD R{r:X} <- R{s:X} + R{t:X}",
 
@@ -116,10 +116,9 @@ class CPU:
 
             9: f"XOR R{r:X} <- R{s:X} ^ R{t:X}",
 
-            10: f"ROTATE R{r:X}",
+            10: f"ROTATE R{r:X} RIGHT {t}",
 
-            11: f"JUMP R{r:X}",
-
+            11: f"JUMP R{r:X} -> {s:X}{t:X}",
             12: "HALT"
         }
 
@@ -135,8 +134,8 @@ class CPU:
 
         if opcode == 4:
 
-            # MOVE
-            if opcode==4: self.registers[s]=self.registers[r]
+        # MOVE: R register'indeki degeri S register'ine kopyala
+         self.registers[t] = self.registers[s]
 
         elif opcode == 5:
 
