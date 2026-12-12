@@ -86,26 +86,31 @@ class CPU:
 
     def disassemble(self, opcode, r, s, t):
 
-        commands = {
+     commands = {
 
-            4: f"MOVE R{t:X} <- R{s:X}",
+        # Rol B komutları
+        4: f"MOVE R{t:X} <- R{s:X}",
+        5: f"ADD R{r:X} <- R{s:X} + R{t:X}",
+        7: f"OR R{r:X} <- R{s:X} | R{t:X}",
+        8: f"AND R{r:X} <- R{s:X} & R{t:X}",
+        9: f"XOR R{r:X} <- R{s:X} ^ R{t:X}",
+        10: f"ROTATE R{r:X} RIGHT {t}",
+        11: f"JUMP R{r:X} -> {s:X}{t:X}",
+        12: "HALT",
 
-            5: f"ADD R{r:X} <- R{s:X} + R{t:X}",
+        # Rol A komutları
+        1: f"LOAD R{r:X} <- [{s:X}{t:X}]",
+        2: f"LOAD R{r:X} <- {s:X}{t:X}",
+        3: f"STORE [{s:X}{t:X}] <- R{r:X}",
+        13: f"LOAD R{r:X} <- [R{s:X}]",
+        14: f"STORE [R{s:X}] <- R{r:X}",
+        15: f"OUT R{r:X}",
 
-            7: f"OR R{r:X} <- R{s:X} | R{t:X}",
+        # Rol C komutu
+        6: f"FADD R{r:X} <- R{s:X} + R{t:X}"
+    }
 
-            8: f"AND R{r:X} <- R{s:X} & R{t:X}",
-
-            9: f"XOR R{r:X} <- R{s:X} ^ R{t:X}",
-
-            10: f"ROTATE R{r:X} RIGHT {t}",
-
-            11: f"JUMP R{r:X} -> {s:X}{t:X}",
-            12: "HALT"
-        }
-
-        return commands.get(opcode, "INVALID INSTRUCTION")
-
+     return commands.get(opcode, "INVALID INSTRUCTION")
     # --------------------------------
     # EXECUTE: Komutu çalıştırma
     # --------------------------------
@@ -116,8 +121,11 @@ class CPU:
 
         if opcode == 4:
 
-            # MOVE: S register'indeki değeri T register'ine kopyala
-            self.registers[t] = self.registers[s]
+         if opcode == 4:
+
+         # MOVE: S register'indeki değeri T register'ine kopyala
+           self.registers[t] = self.registers[s]
+            
         elif opcode == 5:
 
             # ADD - 8 bitlik toplama
