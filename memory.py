@@ -73,7 +73,7 @@ def load_program(path):
     try:
         with open(path, encoding="utf-8") as f:
             lines = f.readlines()
-    except OSError:
+    except (OSError, UnicodeDecodeError):
         errors.append(f"cannot open file '{path}'")
         return memory, errors
 
