@@ -100,3 +100,9 @@ def execute_memory_op(cpu, opcode, r, s, t):
         cpu.registers[r] = xy
     elif opcode == 3:
         cpu.memory.write(xy, cpu.registers[r])
+    elif opcode == 0xD:
+        address = cpu.registers[t]
+        cpu.registers[r] = cpu.memory.read(address)
+    elif opcode == 0xE:
+        address = cpu.registers[t]
+        cpu.memory.write(address, cpu.registers[r])
