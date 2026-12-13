@@ -43,3 +43,26 @@ def parse_args(args):
     if path is None:
         raise ValueError(USAGE)
     return path, trace, start
+
+def print_load_errors(errors):
+    print("LOAD ERRORS:")
+    for error in errors:
+        print("  " + error)
+    print(f"{len(errors)} error(s) found. Program not run.")
+
+
+def main():
+    try:
+        path, trace, start = parse_args(sys.argv[1:])
+    except ValueError as e:
+        print(e)
+        return
+    memory, errors = load_program(path)
+    if errors:
+        print_load_errors(errors)
+        return
+    print("program loaded (CPU not connected yet)")
+
+
+if __name__ == "__main__":
+    main()
