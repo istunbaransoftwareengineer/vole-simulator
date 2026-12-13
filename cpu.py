@@ -46,6 +46,9 @@ class CPU:
 
         # Adım sayısı
         self.step_count = 0
+        # Programın durma bilgileri
+        self.stop_reason = None
+        self.stop_pc = None
 
     # --------------------------------
     # FETCH: Komutu bellekten okuma
@@ -118,10 +121,8 @@ class CPU:
     def execute_instruction(self, opcode, r, s, t):
 
         self.overflow = False
-
+       
         if opcode == 4:
-
-         if opcode == 4:
 
          # MOVE: S register'indeki değeri T register'ine kopyala
            self.registers[t] = self.registers[s]
@@ -194,6 +195,8 @@ class CPU:
 
             # HALT
             self.halted = True
+            self.stop_reason = "HALT"
+            self.stop_pc = self.current_pc
 
         elif opcode == 0:
 
@@ -214,17 +217,17 @@ class CPU:
     # --------------------------------
 
     def step(self):
-
         if self.halted:
             return
 
         if self.step_count >= 1000:
-
             self.halted = True
+            self.stop_reason = "STEP LIMIT REACHED"
+            self.stop_pc = self.pc
+            return
+     
 
-            raise RuntimeError("STEP LIMIT REACHED")
-
-        # Mevcut PC değerini sakla
+       # Mevcut PC değerini sakla
         self.current_pc = self.pc
 
         # Eski yazmaçları sakla
@@ -245,10 +248,17 @@ class CPU:
             opcode, r, s, t
         )
 
-        # EXECUTE
-        self.execute_instruction(
-            opcode, r, s, t
-        )
+       # EXECUTE
+        try:
+            self.execute_instruction(opcode, r, s, t)
+
+        except ValueError:
+            if opcode != 0:
+                raise
+
+            self.halted = True
+            self.stop_reason = "INVALID INSTRUCTION"
+            self.stop_pc = self.current_pc
 
         # Değişen bellek hücrelerini bul
         changed_memory = {}
