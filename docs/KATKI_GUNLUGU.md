@@ -19,3 +19,4 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |12.12.2026|Oğuz Andıç|Rol A ve C komutları için disassembler desteğinin eklenmesi ve sözdizimi kontrolü|0,5 saat|[f348a81](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/f348a81)|
 |12.12.2026|Şükran Sueda Öztop|float_overflow test programının hazırlanması|1|[69094cc](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/69094cc)|
 |13.12.2026|Oğuz Andıç|CPU step() fonksiyonunda durdurma ve 1000 adım sınırı kontrollerinin düzenlenmesi, sözdizimi kontrolü ve GitHub güncellemesi|2|[e0f928d](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/e0f928d)|
+|13.12.2026|Baran Kemal Kılıç|execute_memory_op: 1, 2, 3, D, E, F komutları|2|[dc8dfed](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/dc8dfed)|
