@@ -8,7 +8,7 @@ Teslim: **16 Aralık 2026, 23:59**
 | Rol | Üye | Dosyalar |
 |---|---|---|
 | A · Bellek ve yükleyici | Baran Kemal Kılıç | `memory.py`, `vole.py` |
-| B · CPU çekirdeği | _(ad soyad)_ | `cpu.py` |
+| B · CPU çekirdeği | Oğuz Andıç | `cpu.py` |
 | C · Kayan nokta ve test | Şükran Sueda Öztop | `float8.py`, `tests/` |
 
 > Roller proje başında seçilir ve sonradan değiştirilemez.
