@@ -13,6 +13,7 @@ Bu modülün yapması gerekenler (proje dokümanından):
   [ ] Hiçbir girdide çökme
   [ ] Komutları ayrı listede TUTMA — program ve veri aynı bellekte
 """
+from float8 import float8_to_float
 
 class Memory:
     def __init__(self):
@@ -106,3 +107,19 @@ def execute_memory_op(cpu, opcode, r, s, t):
     elif opcode == 0xE:
         address = cpu.registers[t]
         cpu.memory.write(address, cpu.registers[r])
+    elif opcode == 0xF:
+        value = cpu.registers[r]
+        if t == 0:
+            text = f"{value:02X}"
+        elif t == 1:
+            if value >= 128:
+                text = str(value - 256)
+            else:
+                text = str(value)
+        elif t == 2:
+            text = chr(value)
+        elif t == 3:
+            text = str(float8_to_float(value))
+        else:
+            return
+        cpu.output.append(text)
