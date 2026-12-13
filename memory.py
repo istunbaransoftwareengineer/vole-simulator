@@ -91,3 +91,12 @@ def load_program(path):
 
     memory.take_snapshot()
     return memory, errors
+
+def execute_memory_op(cpu, opcode, r, s, t):
+    xy = (s << 4) | t
+    if opcode == 1:
+        cpu.registers[r] = cpu.memory.read(xy)
+    elif opcode == 2:
+        cpu.registers[r] = xy
+    elif opcode == 3:
+        cpu.memory.write(xy, cpu.registers[r])
