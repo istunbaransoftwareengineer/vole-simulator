@@ -215,6 +215,9 @@ class CPU:
 
         elif opcode in (1, 2, 3, 13, 14, 15):
 
+            if opcode == 15 and t > 3:
+                raise ValueError("INVALID INSTRUCTION")
+
             execute_memory_op(self, opcode, r, s, t)
         
         elif opcode == 0:
@@ -272,7 +275,7 @@ class CPU:
             self.execute_instruction(opcode, r, s, t)
 
         except ValueError:
-            if opcode != 0:
+            if opcode != 0 and not (opcode == 15 and t > 3):
                 raise
 
             self.halted = True
@@ -305,6 +308,9 @@ class CPU:
         for register, value in changed_registers.items():
             effect_parts.append(f"{register}={value:02X}")
 
+        if self.overflow:
+            effect_parts.append("(overflow)")
+        
         for address, value in changed_memory.items():
             effect_parts.append(f"{address}={value:02X}")
 
