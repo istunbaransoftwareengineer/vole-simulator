@@ -55,6 +55,13 @@ def print_output(cpu):
     for line in cpu.output:
         print("  " + line)
 
+def print_trace(cpu):
+    print("TRACE:")
+    print("  STEP PC IR    INSTRUCTION            EFFECT")
+    for entry in cpu.trace:
+        line = (f"  {entry['step']:4} {entry['pc']:02X} {entry['ir']:04X}  "
+                f"{entry['instruction']:<23}{entry['effect']}")
+        print(line.rstrip())
 
 def register_line(cpu, first, last):
     parts = []
@@ -92,6 +99,8 @@ def main():
     cpu.pc = start
     cpu.run()
     print_output(cpu)
+    if trace:
+        print_trace(cpu)
     print_final_state(cpu, memory)
 
 
