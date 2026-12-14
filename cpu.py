@@ -17,7 +17,8 @@ A: ROTATE
 B: JUMP
 C: HALT
 """
-
+from memory import execute_memory_op
+from float8 import add_float8, FloatOverflowError
 
 class CPU:
 
@@ -118,6 +119,7 @@ class CPU:
     # EXECUTE: Komutu çalıştırma
     # --------------------------------
 
+    
     def execute_instruction(self, opcode, r, s, t):
 
         self.overflow = False
@@ -191,6 +193,19 @@ class CPU:
 
                 self.pc = (s << 4) | t
 
+        elif opcode == 6:
+
+            try:
+                self.registers[r] = add_float8(
+                    self.registers[s],
+                    self.registers[t]
+                )
+
+            except FloatOverflowError:
+                self.halted = True
+                self.stop_reason = "FLOAT OVERFLOW"
+                self.stop_pc = self.current_pc
+        
         elif opcode == 12:
 
             # HALT
@@ -198,6 +213,10 @@ class CPU:
             self.stop_reason = "HALT"
             self.stop_pc = self.current_pc
 
+        elif opcode in (1, 2, 3, 13, 14, 15):
+
+            execute_memory_op(self, opcode, r, s, t)
+        
         elif opcode == 0:
 
             # Geçersiz komut
