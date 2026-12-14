@@ -50,6 +50,33 @@ def print_load_errors(errors):
         print("  " + error)
     print(f"{len(errors)} error(s) found. Program not run.")
 
+def print_output(cpu):
+    print("OUTPUT:")
+    for line in cpu.output:
+        print("  " + line)
+
+
+def register_line(cpu, first, last):
+    parts = []
+    for i in range(first, last):
+        parts.append(f"R{i:X}={cpu.registers[i]:02X}")
+    return " ".join(parts)
+
+
+def print_final_state(cpu, memory):
+    print("FINAL STATE:")
+    print(f"  {cpu.stop_reason} at PC={cpu.stop_pc:02X} after {cpu.step_count} steps")
+    print("  " + register_line(cpu, 0, 8))
+    print("  " + register_line(cpu, 8, 16))
+    changed = memory.changed_cells()
+    if changed:
+        parts = []
+        for address in changed:
+            parts.append(f"[{address:02X}]={memory.read(address):02X}")
+        text = " ".join(parts)
+    else:
+        text = "none"
+    print("  Changed memory: " + text)
 
 def main():
     try:
@@ -61,7 +88,11 @@ def main():
     if errors:
         print_load_errors(errors)
         return
-    print("program loaded (CPU not connected yet)")
+    cpu = CPU(memory)
+    cpu.pc = start
+    cpu.run()
+    print_output(cpu)
+    print_final_state(cpu, memory)
 
 
 if __name__ == "__main__":
