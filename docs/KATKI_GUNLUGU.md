@@ -27,3 +27,4 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |13.12.2026|Şükran Sueda Öztop|float_add_truncate.expected biçim düzeltmesi ve testlerde LF satır sonu sabitlemesi|3|[adc8bee](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/adc8bee)|
 |14.12.2026|Şükran Sueda Öztop|run_tests.py test çalıştırıcısının yazılması ve karşılaştırma/özet çıktısı|2|[495de8e](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/495de8e)|
 |14.12.2026|Şükran Sueda Öztop|float_overflow.expected dosyasının elle hesaplanıp doğrulanması|1.30|[ea55b91](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/ea55b91)|
+| 14.12.2026 | Oğuz Andıç | ADD taşma bilgisinin TRACE çıktısına eklenmesi, geçersiz F komutlarının kontrol edilmesi, gerçek simülatör testlerinin yapılması ve CPU düzeltmelerinin GitHub'a gönderilmesi | 2 saat | [9b09e7e](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/9b09e7e) |
