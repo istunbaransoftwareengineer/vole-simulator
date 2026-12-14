@@ -21,3 +21,4 @@ Her çalışma oturumundan sonra bir satır ekleyin. Commit bağlantısı: GitHu
 |13.12.2026|Oğuz Andıç|CPU step() fonksiyonunda durdurma ve 1000 adım sınırı kontrollerinin düzenlenmesi, sözdizimi kontrolü ve GitHub güncellemesi|2|[e0f928d](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/e0f928d)|
 |13.12.2026|Baran Kemal Kılıç|execute_memory_op: 1, 2, 3, D, E, F komutları|2|[dc8dfed](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/dc8dfed)|
 |13.12.2026|Baran Kemal Kılıç|vole.py: komut satırı argümanları ve LOAD ERRORS çıktısı|2|[1bd0671](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/1bd0671)|
+|14.12.2026|Oğuz Andıç|CPU modülünde memory.py ve float8.py bağlantılarının yapılması, Opcode 6 FADD entegrasyonu ve sözdizimi kontrolü|1|[70dd086](https://github.com/istunbaransoftwareengineer/vole-simulator/commit/70dd086)|
