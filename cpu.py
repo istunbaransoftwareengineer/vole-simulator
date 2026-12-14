@@ -106,9 +106,9 @@ class CPU:
         1: f"LOAD R{r:X} <- [{s:X}{t:X}]",
         2: f"LOAD R{r:X} <- {s:X}{t:X}",
         3: f"STORE [{s:X}{t:X}] <- R{r:X}",
-        13: f"LOAD R{r:X} <- [R{s:X}]",
-        14: f"STORE [R{s:X}] <- R{r:X}",
-        15: f"OUT R{r:X}",
+        13:f"LOAD R{r:X} <- [R{t:X}]",
+        14:f"STORE [R{t:X}] <- R{r:X}",
+        15: f"OUT R{r:X} as {['hex', 'signed', 'char', 'float'][t] if t < 4 else 'INVALID'}",
 
         # Rol C komutu
         6: f"FADD R{r:X} <- R{s:X} + R{t:X}"
