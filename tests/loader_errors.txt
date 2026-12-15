@@ -1,0 +1,9 @@
+; Baran - Test 1: yukleyici hatalari
+
+00: 2105   ; dogru satir, 4 haneli deger
+02: 7A     ; dogru satir, 2 haneli deger
+03 2105    ; eksik iki nokta
+04: 2G05   ; hex olmayan harf
+05: 123    ; 3 haneli deger
+7: 20      ; 1 haneli adres
+FF: C000   ; bellege sigmiyor
