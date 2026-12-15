@@ -30,8 +30,24 @@ Yükleyici (`load_program`) şu hatalı satırları yakalar:
 Yükleyici ilk hatada durmaz: bütün hataları satır numaralarıyla toplar, hepsini `LOAD ERRORS:` başlığı altında yazar ve bu durumda program çalıştırılmaz.
 
 ### 2.3 CPU çekirdeği (Rol B)
-- Komut döngüsü, PC'nin dönmesi, kendini değiştiren kod
-- Ters çevirici ve trace
+
+CPU çekirdeği, 16 adet genel amaçlı yazmaç (R0–RF), 8 bitlik Program Counter (PC) ve 16 bitlik Instruction Register (IR) kullanılarak gerçekleştirilmiştir.
+
+Komutların çalıştırılması üç temel aşamadan oluşur:
+
+- **Fetch:** PC'nin gösterdiği bellek adresinden iki bayt okunarak 16 bitlik komut oluşturulur. Ardından PC iki artırılır. PC, 8 bitlik olduğu için adres hesaplamalarında 256 moduna göre döner.
+- **Decode:** IR içerisindeki komut; opcode, r, s ve t olmak üzere dört adet 4 bitlik alana ayrılır. Opcode, hangi işlemin gerçekleştirileceğini belirler.
+- **Execute:** Çözümlenen komut ilgili işlem fonksiyonunda yürütülür. İşlem sonucunda yazmaçlar, bellek veya PC güncellenebilir.
+
+CPU çekirdeğinde MOVE, ADD, OR, AND, XOR, ROTATE, JUMP ve HALT komutları uygulanmıştır. ADD işleminde sonuç 8 bit olarak saklanır. Ayrıca işaretli sayı aralığı (-128 ile +127) kontrol edilerek taşma durumu belirlenir. Taşma gerçekleştiğinde sonuç yine düşük 8 bit üzerinden yazmaca kaydedilir ve TRACE çıktısında `(overflow)` bilgisi gösterilir.
+
+JUMP komutu koşullu çalışır. İlgili yazmaç ile R0 değerleri eşitse PC, komutun belirttiği adrese yönlendirilir. HALT komutu ise programın çalışmasını sonlandırır. CPU ayrıca 1000 komutluk adım sınırı uygulayarak sonsuz döngülerin kontrolsüz çalışmasını engeller.
+
+Bellek üzerinden gerçekleştirilen yazma ve yükleme işlemleri, komutların bulunduğu bellek alanını da değiştirebilir. Fetch aşaması her seferinde güncel bellek içeriğini okuduğundan, değiştirilmiş bir komut daha sonra yeniden çalıştırılabilir. Bu yapı kendini değiştiren kodun çalıştırılmasını mümkün kılar.
+
+Komutların okunabilir biçimde gösterilmesi için disassembler kullanılmıştır. Bu yapı opcode ve diğer komut alanlarını MOVE, ADD, JUMP gibi açıklayıcı metinlere dönüştürür.
+
+TRACE mekanizması her komutun adım numarasını, başlangıç PC adresini, IR değerini, komut açıklamasını ve işlem sonucunda oluşan değişiklikleri kaydeder. Yazmaç değişiklikleri, bellek değişiklikleri, çıktı işlemleri ve taşma bilgisi bu kayıtlarda gösterilir.
 
 ### 2.4 Kayan nokta (Rol C)
 Simülatörde kayan nokta sayıları 8 bit ile gösterilir: 1 işaret biti, 3 üs biti ve 4 kesir biti. İşaret biti 0 olduğunda sayı pozitif, 1 olduğunda negatiftir. Üs alanı 4 fazlalık (excess-4) gösterimindedir; saklanan üs değerinden 4 çıkarılarak gerçek üs bulunur. Böylece gerçek üs −4 ile +3 arasında olabilir. Kesir alanı ikilik tabanda `0.mmmm` olarak yorumlanır. En büyük pozitif temsil edilebilir sayı `0.1111₂ × 2³ = 7,5` değeridir.
@@ -46,6 +62,9 @@ Normalleştirme sonrasında üs izin verilen +3 sınırını aşarsa simülatör
 **Kendi hex kontrolümüz (Rol A):** Hex değerleri doğrulamak için Python'un `int(x, 16)` fonksiyonu yerine kendi `is_hex` fonksiyonumuzu yazdık. `int("0x1A", 16)` ve `int("1_A", 16)` hata vermeden kabul ediliyor, oysa bunlar geçerli Vole satırları değil. `is_hex` yalnızca 0–9 ve A–F karakterlerine izin verdiği için bu tür satırlar yükleme hatası olarak yakalanıyor.
 Rol C: Test çalıştırıcısı `tests/` dizinindeki `.txt` dosyalarını otomatik bulur ve her biri için aynı ada sahip `.expected` dosyasını arar. Beklenen çıktılar simülatörün çıktısından kopyalanmamış, test programının işlemleri elle izlenerek hazırlanmıştır; bu sayede test, simülatörün kendi hatalı sonucunu doğru kabul etmez.
 
+**ADD işleminde taşma kontrolü (Rol B):** ADD komutunda toplama sonucu 8 bit olarak saklanır. Ancak işaretli sayılarda taşma olup olmadığını belirlemek için operandlar önce işaretli sayı olarak değerlendirilir. Toplamın -128 ile +127 aralığının dışında kalması durumunda taşma bayrağı etkinleştirilir. Sonuç yine de düşük 8 bit üzerinden yazmaca kaydedilir. Bu yaklaşım sayesinde Vole işlemcisinin 8 bitlik sonuç yapısı korunurken işaretli sayı taşmaları da ayrıca tespit edilebilir. Taşma bilgisi TRACE çıktısında gösterilir.
+
+
 ## 4. Çözdüğümüz sorunlar
 | Sorun | Kim buldu | Nasıl çözüldü |
 |---|---|---|
@@ -54,11 +73,19 @@ Rol C: Test çalıştırıcısı `tests/` dizinindeki `.txt` dosyalarını otoma
 | | | |
 | Beklenen ve gerçek çıktılar farklı satır sonu biçimleriyle (CRLF/LF) kaydedildiğinde karşılaştırma başarısız olabiliyordu. | Şükran Sueda Öztop | `.gitattributes`, test dosyalarının satır sonlarını LF olarak sabitler. Çalıştırıcı, karşılaştırmadan önce metni `splitlines()` ile satırlara ayırır; ardından satır sonlarındaki boşlukları ve fazladan sondaki boş satırları temizler. Böylece CRLF/LF farkı karşılaştırmayı bozmaz. |
 
+| ADD komutunda işaretli sayı taşması oluştuğunda bu durumun TRACE çıktısında gösterilmemesi | Oğuz Andıç | ADD işleminde operandlar işaretli sayıya dönüştürülerek toplamın -128 ile +127 aralığında olup olmadığı kontrol edildi. Taşma oluştuğunda TRACE çıktısına `(overflow)` bilgisi eklendi. |
+| F komutunda geçersiz çıktı modu değerlerinin kabul edilmesi | Oğuz Andıç | Çıktı modu değeri 3'ten büyük olduğunda `ValueError` oluşturularak komutun `INVALID INSTRUCTION` olarak değerlendirilmesi sağlandı. |
+
+
 ## 5. Testler
 - Test listesi ve neyi denediği
 - **`loader_errors` (Baran):** Yorum ve boş satırların atlandığını, doğru satırların kabul edildiğini ve 5 farklı hatalı satırın (eksik `:`, hex olmayan karakter, yanlış uzunlukta değer, yanlış uzunlukta adres, belleğe sığmayan değer) doğru satır numarası ve mesajla raporlandığını dener.
 - **`memory_output` (Baran):** 1, 2, 3, D ve E komutlarını (doğrudan ve dolaylı okuma/yazma) ve F komutunun 4 modunu (hex, işaretli, karakter, float) dener. İşaretli modda 128 ve üstü değerler (80, FF) özellikle seçildi.
 - Sonuç: X/Y geçti
+
+- **`rolb_1` (Oğuz Andıç):** ADD ve koşullu JUMP komutlarıyla oluşturulan döngünün doğru çalışmasını ve programın beklenen adım sayısında HALT komutuna ulaşmasını dener.
+- **`rolb_2` (Oğuz Andıç):** ADD komutunda 7F ve 01 değerlerinin toplanmasını ve sonucun 8 bitlik biçimde 80 olarak saklanmasını dener.
+
 
 ## 6. YZ kullanımı (özet)
 (ayrıntı her üyenin DIR formunda)
