@@ -2,6 +2,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+
 
 def temizle(metin):
     satirlar = [satir.rstrip() for satir in metin.splitlines()]
