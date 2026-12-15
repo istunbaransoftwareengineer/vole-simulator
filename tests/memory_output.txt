@@ -1,0 +1,18 @@
+; Baran - Test 2: bellek, veri ve cikti (1, 2, 3, D, E, F)
+
+00: 1040   ; R0 <- [40]     bellekten yukle (1)
+02: 2141   ; R1 <- 41       sabit yukle (2)
+04: D201   ; R2 <- [R1]     dolayli yukle (D)
+06: 2342   ; R3 <- 42
+08: E003   ; [R3] <- R0     dolayli yaz (E)
+0A: 3243   ; [43] <- R2     dogrudan yaz (3)
+0C: F000   ; R0 hex olarak yaz
+0E: F001   ; R0 isaretli sayi olarak yaz
+10: F201   ; R2 isaretli sayi olarak yaz
+12: 2448   ; R4 <- 48
+14: F402   ; R4 karakter olarak yaz
+16: 2558   ; R5 <- 58
+18: F503   ; R5 float olarak yaz
+1A: C000   ; dur
+
+40: 80FF   ; veri: [40]=80, [41]=FF

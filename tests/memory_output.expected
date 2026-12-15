@@ -1,0 +1,11 @@
+OUTPUT:
+  80
+  -128
+  -1
+  H
+  1.0
+FINAL STATE:
+  HALT at PC=1A after 14 steps
+  R0=80 R1=41 R2=FF R3=42 R4=48 R5=58 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: [42]=80 [43]=FF
