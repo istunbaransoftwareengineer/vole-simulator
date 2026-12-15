@@ -89,3 +89,8 @@ Rol C: Test çalıştırıcısı `tests/` dizinindeki `.txt` dosyalarını otoma
 
 ## 6. YZ kullanımı (özet)
 (ayrıntı her üyenin DIR formunda)
+**Oğuz Andıç – Rol B (CPU Çekirdeği / İP2):** CPU çekirdeğinin geliştirilmesi sırasında ChatGPT'den kod açıklama, hata ayıklama ve test sonuçlarını değerlendirme konularında turuncu (sınırlı) düzeyde destek alınmıştır.
+
+**Oğuz Andıç – İP4 (Rapor ve Sunum):** Proje raporunun hazırlanması, teknik açıklamaların düzenlenmesi ve metinlerin dil bakımından iyileştirilmesi sırasında yeşil (serbest) düzeyde ChatGPT desteğinden yararlanılmıştır.
+
+Ayrıntılı YZ kullanım süreçleri, her ekip üyesinin kendi İSTÜN YZ Kullanım Beyanı (DIR) formunda açıklanmıştır.
