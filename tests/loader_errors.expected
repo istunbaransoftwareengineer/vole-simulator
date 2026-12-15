@@ -1,0 +1,7 @@
+LOAD ERRORS:
+  Line 5: missing ':' in '03 2105'
+  Line 6: invalid hex value '04: 2G05'
+  Line 7: value must be 2 or 4 hex digits in '05: 123'
+  Line 8: address must be 2 hex digits in '7: 20'
+  Line 9: value does not fit in memory in 'FF: C000'
+5 error(s) found. Program not run.
