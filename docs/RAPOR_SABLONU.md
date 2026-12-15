@@ -1,14 +1,14 @@
 # Vole Makinesi Simülatörü — Proje Raporu
 
-BIL101 · 2026-2027 Güz · Ekip: ______
+BIL101 · 2026-2027 Güz · Ekip: Baran Kemal Kılıç, Oğuz Andıç, Şükran Sueda Öztop
 (2–3 sayfa. Teknik içerik ekibe ait olmalı; YZ yalnızca dil/düzen için — Yeşil düzey.)
 
 ## 1. Ekip ve roller
 | Rol | Üye | Dosyalar |
 |---|---|---|
-| A · Bellek ve yükleyici | | memory.py, vole.py |
-| B · CPU çekirdeği | | cpu.py |
-| C · Kayan nokta ve test | | float8.py, tests/ |
+| A · Bellek ve yükleyici | Baran Kemal Kılıç | memory.py, vole.py |
+| B · CPU çekirdeği | Oğuz Andıç | cpu.py |
+| C · Kayan nokta ve test | Şükran Sueda Öztop | float8.py, tests/, run_tests.py |
 
 ## 2. Simülatör nasıl çalışır
 ### 2.1 Genel akış
