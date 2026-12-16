@@ -24,7 +24,7 @@ python vole.py program.txt [--trace] [--start XY]
 ## Testleri çalıştırma
 
 ```
-python tests/run_tests.py
+python run_tests.py
 ```
 
 ## Klasör yapısı
@@ -34,7 +34,8 @@ vole.py        komut satırı ve çıktı            (Rol A)
 memory.py      bellek, yükleyici, dosya okuma   (Rol A)
 cpu.py         yazmaçlar, komut döngüsü          (Rol B)
 float8.py      8 bitlik kayan nokta              (Rol C)
-tests/         test programları + çalıştırıcı    (Rol C, herkes 2 test)
+run_tests.py   test çalıştırıcı                 (Rol C)
+tests/         test programları + .expected     (herkes 2 test)
 examples/      hocanın verdiği 3 örnek program
 docs/          katkı günlüğü, rapor, çıktı biçimi
 ```
