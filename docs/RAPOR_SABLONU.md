@@ -23,14 +23,7 @@ Bellek, `Memory` sınıfında 256 elemanlı bir Python listesi olarak tutulur; b
 
 Değişen hücreleri bulmak için, yükleme bittikten sonra `take_snapshot()` belleğin bir kopyasını alır. Program bittiğinde `changed_cells()` her hücreyi bu kopyayla karşılaştırır; farklı olan hücreler FINAL STATE'teki "Changed memory" satırında listelenir.
 
-Yükleyici (`load_program`) şu hatalı satırları yakalar:
-
-- iki nokta (`:`) eksik
-- hex olmayan karakter
-- değer 2 ya da 4 haneli değil
-- adres 2 haneli değil
-- değer belleğe sığmıyor
-- dosya açılamıyor ya da UTF-8 değil
+Yükleyici (`load_program`) şu hatalı satırları yakalar: iki nokta (`:`) eksik, hex olmayan karakter, değer 2 ya da 4 haneli değil, adres 2 haneli değil, değer belleğe sığmıyor; ayrıca dosya açılamıyorsa ya da UTF-8 değilse hata verir.
 
 Yükleyici ilk hatada durmaz: bütün hataları satır numaralarıyla toplar, hepsini `LOAD ERRORS:` başlığı altında yazar ve bu durumda program çalıştırılmaz.
 
@@ -87,19 +80,5 @@ Normalleştirme sonrasında üs izin verilen +3 sınırını aşarsa simülatör
 
 **Sonuç:** `python run_tests.py` → 6/6 test geçti.
 
-## Ek: YZ kullanımı (özet)
-**Oğuz Andıç – Rol B (CPU Çekirdeği / İP2):** CPU çekirdeğinin geliştirilmesi sırasında ChatGPT'den kod açıklama, hata ayıklama ve test sonuçlarını değerlendirme konularında turuncu (sınırlı) düzeyde destek alınmıştır.
-
-**Oğuz Andıç – İP4 (Rapor ve Sunum):** Proje raporunun hazırlanması, teknik açıklamaların düzenlenmesi ve metinlerin dil bakımından iyileştirilmesi sırasında yeşil (serbest) düzeyde ChatGPT desteğinden yararlanılmıştır.
-
-**Baran Kemal Kılıç – Rol A (Bellek, yükleyici, çıktı / İP1):** Claude Code (Anthropic, Claude Opus 5.5) ile turuncu (sınırlı) düzeyde çalışıldı. YZ, Python kavramlarını açıkladı, `memory.py` ve `vole.py` için boşluklu şablonlar verdi ve yazılan kodu inceledi; takılınan bazı boşluklarda birkaç satırlık cevap doğrudan alındı ve DIR formunda beyan edildi. Baran'ın commit'leri onayıyla YZ aracı tarafından atıldı (commit mesajlarında `Co-Authored-By` satırı bulunur).
-
-**Baran Kemal Kılıç – İP3b (Testlerin beklenen sonuçları):** `loader_errors` ve `memory_output` testlerinin beklenen çıktıları elle hesaplandı; YZ sonuç vermedi, yalnızca yönlendirici sorular sordu ve gerekli kavramları açıkladı. Test girdi programlarını YZ önerdi.
-
-**Baran Kemal Kılıç – İP4 (Rapor ve sunum):** Rol A bölümlerinin teknik içeriği Baran'ın cevaplarından geldi; YZ yeşil (serbest) düzeyde dil ve düzen desteği verdi (bölümlerin yazımı, ekip tablosu, test bölümünün düzeni, README).
-
-**Şükran Sueda Öztop – İP3a (Kayan Nokta):** float8.py modülünü geliştirirken ChatGPT'den kavram açıklaması ve yazdığım kodun gözden geçirilmesi konularında turuncu (sınırlı) düzeyde destek almıştır.
-
-**Şükran Sueda Öztop – İP4 (Rapor ve Sunum):** Rapor ve sunum metninin dilinin düzenlenmesi konusunda Meta AI'dan yeşil (serbest) düzeyde destek almıştır.
-
-Ayrıntılı YZ kullanım süreçleri, her ekip üyesinin kendi İSTÜN YZ Kullanım Beyanı (DIR) formunda açıklanmıştır.
+## 6. YZ kullanımı (özet)
+Oğuz Andıç ChatGPT'den CPU çekirdeği için turuncu (İP2), rapor için yeşil (İP4) düzeyde destek aldı. Baran Kemal Kılıç Claude Code'dan bellek, yükleyici ve çıktı için turuncu (İP1), rapor için yeşil (İP4) düzeyde destek aldı; testlerinin beklenen çıktılarını elle hesapladı (İP3b). Şükran Sueda Öztop ChatGPT'den kayan nokta için turuncu (İP3a), Meta AI'dan rapor dili için yeşil (İP4) düzeyde destek aldı. Ayrıntılar her üyenin İSTÜN YZ Kullanım Beyanı (DIR) formundadır.
