@@ -1,7 +1,6 @@
 # Vole Makinesi Simülatörü — Proje Raporu
 
 BIL101 · 2026-2027 Güz · Ekip: Baran Kemal Kılıç, Oğuz Andıç, Şükran Sueda Öztop
-(2–3 sayfa. Teknik içerik ekibe ait olmalı; YZ yalnızca dil/düzen için — Yeşil düzey.)
 
 ## 1. Ekip ve roller
 | Rol | Üye | Dosyalar |
@@ -62,25 +61,20 @@ Toplama sırasında önce üsleri eşitlemek için küçük üslü sayının kes
 Normalleştirme sonrasında üs izin verilen +3 sınırını aşarsa simülatör `FLOAT OVERFLOW` hatası üretir. Bu gösterimde 7,5 en büyük pozitif değerdir; ancak toplama sonunda kesme yapılabildiği için, 7,5'in biraz üzerindeki bir ara sonuç doğrudan taşma hatası oluşturmayabilir. Sonuç sıfıra çok yakın olduğu için gerçek üs −4'ün altına düşerse sayı sıfır kabul edilir; bu durum alt taşmadır. Sıfır özel olarak `00000000` biçiminde gösterilir.
 
 ## 3. Tasarım kararları
-(her üye en az bir karar; belirsiz durumlarda ne seçtiniz ve neden)
-
 **Kendi hex kontrolümüz (Rol A):** Hex değerleri doğrulamak için Python'un `int(x, 16)` fonksiyonu yerine kendi `is_hex` fonksiyonumuzu yazdık. `int("0x1A", 16)` ve `int("1_A", 16)` hata vermeden kabul ediliyor, oysa bunlar geçerli Vole satırları değil. `is_hex` yalnızca 0–9 ve A–F karakterlerine izin verdiği için bu tür satırlar yükleme hatası olarak yakalanıyor.
-Rol C: Test çalıştırıcısı `tests/` dizinindeki `.txt` dosyalarını otomatik bulur ve her biri için aynı ada sahip `.expected` dosyasını arar. Beklenen çıktılar simülatörün çıktısından kopyalanmamış, test programının işlemleri elle izlenerek hazırlanmıştır; bu sayede test, simülatörün kendi hatalı sonucunu doğru kabul etmez.
+
+**Test çalıştırıcı (Rol C):** Test çalıştırıcısı `tests/` dizinindeki `.txt` dosyalarını otomatik bulur ve her biri için aynı ada sahip `.expected` dosyasını arar. Beklenen çıktılar simülatörün çıktısından kopyalanmamış, test programının işlemleri elle izlenerek hazırlanmıştır; bu sayede test, simülatörün kendi hatalı sonucunu doğru kabul etmez.
 
 **ADD işleminde taşma kontrolü (Rol B):** ADD komutunda toplama sonucu 8 bit olarak saklanır. Ancak işaretli sayılarda taşma olup olmadığını belirlemek için operandlar önce işaretli sayı olarak değerlendirilir. Toplamın -128 ile +127 aralığının dışında kalması durumunda taşma bayrağı etkinleştirilir. Sonuç yine de düşük 8 bit üzerinden yazmaca kaydedilir. Bu yaklaşım sayesinde Vole işlemcisinin 8 bitlik sonuç yapısı korunurken işaretli sayı taşmaları da ayrıca tespit edilebilir. Taşma bilgisi TRACE çıktısında gösterilir.
-
 
 ## 4. Çözdüğümüz sorunlar
 | Sorun | Kim buldu | Nasıl çözüldü |
 |---|---|---|
-| UTF-8 olmayan bir dosya açılınca program `UnicodeDecodeError` ile çöküyordu | Baran | `load_program` içindeki `except` satırına `UnicodeDecodeError` eklendi; artık "cannot open file" hatası yazılıyor |
-| `parse_line` yanlışlıkla `Memory` sınıfının içine girintilenmişti, çağrılınca `AttributeError` alınıyordu | Baran | Girinti düzeltildi, fonksiyon modül düzeyine taşındı |
-| | | |
+| UTF-8 olmayan bir dosya açılınca program `UnicodeDecodeError` ile çöküyordu | YZ'nin kod incelemesiyle ortaya çıktı; Baran Kemal Kılıç düzeltti | `load_program` içindeki `except` satırına `UnicodeDecodeError` eklendi; artık "cannot open file" hatası yazılıyor |
+| `parse_line` yanlışlıkla `Memory` sınıfının içine girintilenmişti, çağrılınca `AttributeError` alınıyordu | Baran Kemal Kılıç | Girinti düzeltildi, fonksiyon modül düzeyine taşındı |
 | Beklenen ve gerçek çıktılar farklı satır sonu biçimleriyle (CRLF/LF) kaydedildiğinde karşılaştırma başarısız olabiliyordu. | Şükran Sueda Öztop | `.gitattributes`, test dosyalarının satır sonlarını LF olarak sabitler. Çalıştırıcı, karşılaştırmadan önce metni `splitlines()` ile satırlara ayırır; ardından satır sonlarındaki boşlukları ve fazladan sondaki boş satırları temizler. Böylece CRLF/LF farkı karşılaştırmayı bozmaz. |
-
 | ADD komutunda işaretli sayı taşması oluştuğunda bu durumun TRACE çıktısında gösterilmemesi | Oğuz Andıç | ADD işleminde operandlar işaretli sayıya dönüştürülerek toplamın -128 ile +127 aralığında olup olmadığı kontrol edildi. Taşma oluştuğunda TRACE çıktısına `(overflow)` bilgisi eklendi. |
 | F komutunda geçersiz çıktı modu değerlerinin kabul edilmesi | Oğuz Andıç | Çıktı modu değeri 3'ten büyük olduğunda `ValueError` oluşturularak komutun `INVALID INSTRUCTION` olarak değerlendirilmesi sağlandı. |
-
 
 ## 5. Testler
 Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasını simülatörle çalıştırır ve çıktıyı aynı adlı `.expected` dosyasıyla karşılaştırır. Beklenen çıktıların hepsi elle hesaplanmıştır.
@@ -94,7 +88,6 @@ Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasın�
 **Sonuç: 6/6 test geçti** (`python run_tests.py` → 6 GEÇTİ, 0 KALDI, 0 EKSİK).
 
 ## 6. YZ kullanımı (özet)
-(ayrıntı her üyenin DIR formunda)
 **Oğuz Andıç – Rol B (CPU Çekirdeği / İP2):** CPU çekirdeğinin geliştirilmesi sırasında ChatGPT'den kod açıklama, hata ayıklama ve test sonuçlarını değerlendirme konularında turuncu (sınırlı) düzeyde destek alınmıştır.
 
 **Oğuz Andıç – İP4 (Rapor ve Sunum):** Proje raporunun hazırlanması, teknik açıklamaların düzenlenmesi ve metinlerin dil bakımından iyileştirilmesi sırasında yeşil (serbest) düzeyde ChatGPT desteğinden yararlanılmıştır.
