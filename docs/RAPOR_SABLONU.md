@@ -83,10 +83,9 @@ Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasın�
 - **`memory_output` (Baran):** 1, 2, 3, D ve E komutlarını (doğrudan ve dolaylı okuma/yazma) ve F komutunun 4 modunu (hex, işaretli, karakter, float) dener. İşaretli modda 128 ve üstü değerler (80, FF) özellikle seçildi.
 - **`rolb_1` (Oğuz Andıç):** ADD ve koşullu JUMP komutlarıyla oluşturulan döngünün doğru çalışmasını ve programın beklenen adım sayısında HALT komutuna ulaşmasını dener.
 - **`rolb_2` (Oğuz Andıç):** ADD komutunda 7F ve 01 değerlerinin toplanmasını ve sonucun 8 bitlik biçimde 80 olarak saklanmasını dener.
-- *(Şükran: `float_add_truncate` ve `float_overflow` açıklamaları buraya)*
-
-**Sonuç: 6/6 test geçti** (`python run_tests.py` → 6 GEÇTİ, 0 KALDI, 0 EKSİK).
-
+- **`float_add_truncate` (Şükran Sueda Öztop):** Kayan nokta toplamasında sonucun yuvarlanmayıp kesildiğini dener; 2,5 + 0,125 işleminin sonucu 2,5 olarak kalır.
+- **`float_overflow` (Şükran Sueda Öztop):** Toplama sonucunun üssü 3'ü aştığında simülatörün yanlış değer üretmek yerine FLOAT OVERFLOW mesajıyla durduğunu dener.
+**Sonuç:** 6/6 test geçti.
 ## 6. YZ kullanımı (özet)
 **Oğuz Andıç – Rol B (CPU Çekirdeği / İP2):** CPU çekirdeğinin geliştirilmesi sırasında ChatGPT'den kod açıklama, hata ayıklama ve test sonuçlarını değerlendirme konularında turuncu (sınırlı) düzeyde destek alınmıştır.
 
@@ -98,4 +97,6 @@ Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasın�
 
 **Baran Kemal Kılıç – İP4 (Rapor ve sunum):** Rol A bölümlerinin teknik içeriği Baran'ın cevaplarından geldi; YZ yeşil (serbest) düzeyde dil ve düzen desteği verdi (bölümlerin yazımı, ekip tablosu, test bölümünün düzeni, README).
 
+**Şükran Sueda Öztop – İP3a (Kayan Nokta):** float8.py modülünü geliştirirken ChatGPT'den kavram açıklaması ve yazdığım kodun gözden geçirilmesi konularında turuncu (sınırlı) düzeyde destek almıştır.
+**Şükran Sueda Öztop – İP4 (Rapor ve Sunum):** Rapor ve sunum metninin dilinin düzenlenmesi konusunda Meta AI'dan yeşil (serbest) düzeyde destek almıştır.
 Ayrıntılı YZ kullanım süreçleri, her ekip üyesinin kendi İSTÜN YZ Kullanım Beyanı (DIR) formunda açıklanmıştır.
