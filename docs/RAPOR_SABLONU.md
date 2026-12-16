@@ -24,6 +24,7 @@ Bellek, `Memory` sınıfında 256 elemanlı bir Python listesi olarak tutulur; b
 Değişen hücreleri bulmak için, yükleme bittikten sonra `take_snapshot()` belleğin bir kopyasını alır. Program bittiğinde `changed_cells()` her hücreyi bu kopyayla karşılaştırır; farklı olan hücreler FINAL STATE'teki "Changed memory" satırında listelenir.
 
 Yükleyici (`load_program`) şu hatalı satırları yakalar:
+
 - iki nokta (`:`) eksik
 - hex olmayan karakter
 - değer 2 ya da 4 haneli değil
