@@ -12,7 +12,12 @@ BIL101 · 2026-2027 Güz · Ekip: Baran Kemal Kılıç, Oğuz Andıç, Şükran 
 
 ## 2. Simülatör nasıl çalışır
 ### 2.1 Genel akış
-(dosya okunur → belleğe yüklenir → getir–çöz–yürüt döngüsü → çıktı)
+Simülatör `vole.py` dosyasındaki `main()` fonksiyonuyla başlar:
+
+1. `parse_args` komut satırını okur: program dosyası, isteğe bağlı `--trace` ve `--start XY`. Argümanlar hatalıysa bir mesaj yazılır ve program çökmeden durur.
+2. `load_program` dosyayı satır satır okuyup belleğe yükler. Hatalı satır varsa bütün hatalar `LOAD ERRORS:` başlığı altında yazılır ve program çalıştırılmaz.
+3. Hata yoksa CPU oluşturulur ve PC, `--start` verildiyse o adrese, verilmediyse `00` adresine ayarlanır. `cpu.run()` getir–çöz–yürüt döngüsünü HALT komutuna, bir hataya (INVALID INSTRUCTION, FLOAT OVERFLOW) ya da 1000 adım sınırına kadar sürdürür.
+4. Son olarak `OUTPUT`, yalnızca `--trace` verildiyse `TRACE` ve ardından `FINAL STATE` bölümleri yazdırılır.
 
 ### 2.2 Bellek ve yükleyici (Rol A)
 Bellek, `Memory` sınıfında 256 elemanlı bir Python listesi olarak tutulur; başlangıçta tüm hücreler 0'dır. `write()` fonksiyonu her değeri `& 0xFF` ile maskeler. Bu nedenle 255'ten büyük bir değer yazılırsa yalnızca son 8 bit kalır (ör. 256 → 0).
