@@ -78,14 +78,15 @@ Rol C: Test çalıştırıcısı `tests/` dizinindeki `.txt` dosyalarını otoma
 
 
 ## 5. Testler
-- Test listesi ve neyi denediği
+Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasını simülatörle çalıştırır ve çıktıyı aynı adlı `.expected` dosyasıyla karşılaştırır. Beklenen çıktıların hepsi elle hesaplanmıştır.
+
 - **`loader_errors` (Baran):** Yorum ve boş satırların atlandığını, doğru satırların kabul edildiğini ve 5 farklı hatalı satırın (eksik `:`, hex olmayan karakter, yanlış uzunlukta değer, yanlış uzunlukta adres, belleğe sığmayan değer) doğru satır numarası ve mesajla raporlandığını dener.
 - **`memory_output` (Baran):** 1, 2, 3, D ve E komutlarını (doğrudan ve dolaylı okuma/yazma) ve F komutunun 4 modunu (hex, işaretli, karakter, float) dener. İşaretli modda 128 ve üstü değerler (80, FF) özellikle seçildi.
-- Sonuç: X/Y geçti
-
 - **`rolb_1` (Oğuz Andıç):** ADD ve koşullu JUMP komutlarıyla oluşturulan döngünün doğru çalışmasını ve programın beklenen adım sayısında HALT komutuna ulaşmasını dener.
 - **`rolb_2` (Oğuz Andıç):** ADD komutunda 7F ve 01 değerlerinin toplanmasını ve sonucun 8 bitlik biçimde 80 olarak saklanmasını dener.
+- *(Şükran: `float_add_truncate` ve `float_overflow` açıklamaları buraya)*
 
+**Sonuç: 6/6 test geçti** (`python run_tests.py` → 6 GEÇTİ, 0 KALDI, 0 EKSİK).
 
 ## 6. YZ kullanımı (özet)
 (ayrıntı her üyenin DIR formunda)
