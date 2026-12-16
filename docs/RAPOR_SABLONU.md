@@ -78,8 +78,6 @@ Normalleştirme sonrasında üs izin verilen +3 sınırını aşarsa simülatör
 | F komutunda geçersiz çıktı modu değerlerinin kabul edilmesi | Oğuz Andıç | Çıktı modu değeri 3'ten büyük olduğunda `ValueError` oluşturularak komutun `INVALID INSTRUCTION` olarak değerlendirilmesi sağlandı. |
 
 ## 5. Testler
-Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasını simülatörle çalıştırır ve çıktıyı aynı adlı `.expected` dosyasıyla karşılaştırır. Beklenen çıktıların hepsi elle hesaplanmıştır.
-
 - **`loader_errors` (Baran):** Yorum ve boş satırların atlandığını, doğru satırların kabul edildiğini ve 5 farklı hatalı satırın (eksik `:`, hex olmayan karakter, yanlış uzunlukta değer, yanlış uzunlukta adres, belleğe sığmayan değer) doğru satır numarası ve mesajla raporlandığını dener.
 - **`memory_output` (Baran):** 1, 2, 3, D ve E komutlarını (doğrudan ve dolaylı okuma/yazma) ve F komutunun 4 modunu (hex, işaretli, karakter, float) dener. İşaretli modda 128 ve üstü değerler (80, FF) özellikle seçildi.
 - **`rolb_1` (Oğuz Andıç):** ADD ve koşullu JUMP komutlarıyla oluşturulan döngünün doğru çalışmasını ve programın beklenen adım sayısında HALT komutuna ulaşmasını dener.
@@ -87,9 +85,9 @@ Test çalıştırıcı (`run_tests.py`) `tests/` içindeki her `.txt` dosyasın�
 - **`float_add_truncate` (Şükran Sueda Öztop):** Kayan nokta toplamasında sonucun yuvarlanmayıp kesildiğini dener; 2,5 + 0,125 işleminin sonucu 2,5 olarak kalır.
 - **`float_overflow` (Şükran Sueda Öztop):** Toplama sonucunun üssü 3'ü aştığında simülatörün yanlış değer üretmek yerine FLOAT OVERFLOW mesajıyla durduğunu dener.
 
-**Sonuç: 6/6 test geçti** (`python run_tests.py` → 6 GEÇTİ, 0 KALDI, 0 EKSİK).
+**Sonuç:** `python run_tests.py` → 6/6 test geçti.
 
-## 6. YZ kullanımı (özet)
+## Ek: YZ kullanımı (özet)
 **Oğuz Andıç – Rol B (CPU Çekirdeği / İP2):** CPU çekirdeğinin geliştirilmesi sırasında ChatGPT'den kod açıklama, hata ayıklama ve test sonuçlarını değerlendirme konularında turuncu (sınırlı) düzeyde destek alınmıştır.
 
 **Oğuz Andıç – İP4 (Rapor ve Sunum):** Proje raporunun hazırlanması, teknik açıklamaların düzenlenmesi ve metinlerin dil bakımından iyileştirilmesi sırasında yeşil (serbest) düzeyde ChatGPT desteğinden yararlanılmıştır.
